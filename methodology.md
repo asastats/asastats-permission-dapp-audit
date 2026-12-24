@@ -17,7 +17,7 @@
 
 **Scope.** In: permission-dapp [`bbc5204`](https://github.com/asastats/permission-dapp/commit/bbc5204)
 and its deployed apps; how the website reads a box and runs the service (frontend
-[`33ec405`](https://github.com/asastats/frontend/commit/33ec405)); on Subtopia, only what P3 and
+[`5ab42d3`](https://github.com/asastats/frontend/commit/5ab42d3)); on Subtopia, only what P3 and
 P13 depend on. Out: see [REPORT.md §6](REPORT.md#6-not-verified).
 
 **Reading the checks.** A test named `weakness` passes while the weakness exists, so a

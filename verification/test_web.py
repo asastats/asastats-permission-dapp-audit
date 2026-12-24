@@ -117,11 +117,11 @@ def test_works_the_updater_goes_on_after_a_refused_call():
     assert "AlgodHTTPError: refused" in errors, "and it's logged"
 
 
-def test_weakness_P3_a_discount_hangs_the_updater_for_good():
-    """Its error can't be sent between processes. The box is gone after the first cycle."""
+def test_refused_P3_a_discount_does_not_hang_the_updater():
+    """Its error can't be sent between processes, so it's logged in the second one."""
     cycles, ended, errors = updater("discount")
-    assert (cycles, ended) == (1, False)
-    assert "WrongKeyBytesLengthError.__init__() takes 1 positional argument" in errors
+    assert (cycles, ended) == (10, True)
+    assert "WrongKeyBytesLengthError: key length in bytes must be 32" in errors
 
 
 def test_works_signing_in_brings_votes_and_permission(chain, governor):

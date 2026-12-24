@@ -1,6 +1,6 @@
 # Recorded output
 
-Run 2026-12-24 against permission-dapp `bbc5204`, frontend `33ec405`, mainnet app
+Run 2026-12-24 against permission-dapp `bbc5204`, frontend `5ab42d3`, mainnet app
 `3647489997` and testnet app `750094865`, with PuyaPy 5.9.0 and a private node of algod
 5.0.2.
 
@@ -258,7 +258,7 @@ attacks: 24 of 26 caught
 
 ```
 test_web.py::test_works_the_updater_goes_on_after_a_refused_call PASSED
-test_web.py::test_weakness_P3_a_discount_hangs_the_updater_for_good PASSED
+test_web.py::test_refused_P3_a_discount_does_not_hang_the_updater PASSED
 test_web.py::test_works_signing_in_brings_votes_and_permission PASSED
 test_web.py::test_weakness_P9_signing_in_loads_the_writers_words PASSED
 test_web.py::test_weakness_P11_a_seat_that_is_gone_keeps_votes_and_permission PASSED
@@ -266,7 +266,7 @@ test_web.py::test_weakness_P11_after_another_address_a_subscription_never_arrive
 test_web.py::test_weakness_P10_a_large_permission_stops_signing_in[9223372036854775807] PASSED
 test_web.py::test_weakness_P10_a_large_permission_stops_signing_in[9223372036854775808] PASSED
 test_web.py::test_weakness_P10_a_large_permission_stops_signing_in[18446744073709551615] PASSED
-9 passed in 24.89s
+9 passed in 7.47s
 ```
 
 ## The project's own tests

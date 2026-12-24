@@ -1,8 +1,13 @@
 # P3: One error stops the updates for everybody
 
-**Low** · open · `dapp/foundation.py:267` `check_and_update_permission_dapp_boxes`,
-`dapp/network.py`; website, `core/permission_providers/updater.py:23` `_refresh_permissions` ·
-checks: `verify.py`, `verify-chain.py`, attacks and `test_web.py` `test_weakness_P3_*`
+**Low** · open, one part fixed · `dapp/foundation.py:267`
+`check_and_update_permission_dapp_boxes`, `dapp/network.py`; website,
+`core/permission_providers/updater.py:23` `_refresh_permissions` · checks: `verify.py`,
+`verify-chain.py`, `test_web.py`, attacks `test_weakness_P3_*`
+
+> **Status 2026-12-24: an error can't hang the loop any more.** Since [`5ab42d3`](https://github.com/asastats/frontend/commit/5ab42d3)
+> the website logs it in the second process. The rest is open: one error still ends the run
+> for everybody, and a discount ends every run while it exists.
 
 ## What
 The service goes through everybody in one run: new subscribers, new stakers, then changes.

@@ -21,8 +21,9 @@ compiles to, and the boxes hold exactly what was written into them since it was 
 | [P2](findings/P2-updater-never-repairs.md) | **Medium** | The service never takes back a wrong permission, not even after the writer's key is replaced |
 
 Nine more are Low and two are informational. **Twelve are open**; the project accepts one,
-[P13](findings/P13-retired-key.md). Fixes are offered, and seven were tried on a copy, wholly or
-in part: [findings/](findings/).
+[P13](findings/P13-retired-key.md), and has fixed a part of
+[P3](findings/P3-one-error-ends-the-cycle.md). Fixes are offered, and seven were tried on a
+copy, wholly or in part: [findings/](findings/).
 
 **What stays true:** the creator decides who has how many votes, and can replace the program.
 That's one key ([P5](findings/P5-creator-unchecked.md)). Everybody can see its writes on
@@ -63,4 +64,4 @@ named `weakness` *passes* while the weakness is real.
 | compiled, PuyaPy 5.9.0 | 367 bytes, sha256 `a0d52e9b…5eca` with 32 zero bytes for the writer |
 | mainnet | [`3647489997`](https://allo.info/application/3647489997) |
 | testnet | `750094865` |
-| read by | the Voting dApp, `3822542875` on mainnet ([its audit](https://github.com/asastats/asastats-voting-dapp-audit)), and the website, frontend [`33ec405`](https://github.com/asastats/frontend/commit/33ec405) |
+| read by | the Voting dApp, `3822542875` on mainnet ([its audit](https://github.com/asastats/asastats-voting-dapp-audit)), and the website, frontend [`5ab42d3`](https://github.com/asastats/frontend/commit/5ab42d3) |

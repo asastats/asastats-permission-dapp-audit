@@ -3,7 +3,7 @@
 **Target** `dapp/contract.py` and the scripts beside it, permission-dapp
 [`bbc5204`](https://github.com/asastats/permission-dapp/commit/bbc5204); how the website
 reads the boxes and runs the service, frontend
-[`33ec405`](https://github.com/asastats/frontend/commit/33ec405)
+[`5ab42d3`](https://github.com/asastats/frontend/commit/5ab42d3)
 **Deployed** mainnet `3647489997` · testnet `750094865`
 **Date** 2026-12-24
 **Method** AI review, with attacks run on the compiled program. See [DISCLAIMER.md](DISCLAIMER.md)
@@ -20,8 +20,8 @@ audit, and it's the one that matters most.
 1. Nothing checks the way from the DAO's decisions to the votes on chain. This audit did, as
    far as the public pages allow, and found no wrong vote ([P1](findings/P1-votes-not-pinned.md)).
 2. The service that keeps permissions up to date doesn't repair a wrong one
-   ([P2](findings/P2-updater-never-repairs.md)), and one error stops it for everybody, some
-   errors until it's restarted ([P3](findings/P3-one-error-ends-the-cycle.md)).
+   ([P2](findings/P2-updater-never-repairs.md)), and one error stops it for everybody
+   ([P3](findings/P3-one-error-ends-the-cycle.md)).
 
 **The creator is still trusted.** It decides who has how many votes, and it can replace or
 delete the program. All of that shows on chain, but only afterwards.
@@ -95,7 +95,7 @@ writer pays ([P6](findings/P6-node-is-believed.md)).
 |---|---|---|---|
 | [P1](findings/P1-votes-not-pinned.md) | **Medium** | Nothing ties the votes on chain to the DAO's decisions | open |
 | [P2](findings/P2-updater-never-repairs.md) | **Medium** | A wrong permission stays for good | open |
-| [P3](findings/P3-one-error-ends-the-cycle.md) | Low | One error stops the updates for everybody | open |
+| [P3](findings/P3-one-error-ends-the-cycle.md) | Low | One error stops the updates for everybody | open, one part fixed |
 | [P4](findings/P4-delete.md) | Low | The creator can delete the application | open |
 | [P5](findings/P5-creator-unchecked.md) | Low | Nothing checks what the creator writes, and the creator is one key | open |
 | [P6](findings/P6-node-is-believed.md) | Low | The scripts believe whatever the node says | open |

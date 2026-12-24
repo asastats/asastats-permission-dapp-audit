@@ -1,7 +1,9 @@
 # P11: A seat that loses its votes keeps them on the website
 
-**Info** · by design, with one side effect · website, `core/models.py:427` · check:
+**Info** · side effect fixed, the rest is by design · website, `core/models.py:427` · check:
 `test_web.py`
+
+> **Status 2026-12-24: the side effect is fixed,** [`87a6f16`](https://github.com/asastats/frontend/commit/87a6f16). Another address clears the votes too.
 
 When the chain has no votes for an address whose profile had some, the website keeps both the
 votes and the permission. That's on purpose and has a unit test: a wrong answer must not take

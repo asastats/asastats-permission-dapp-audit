@@ -1,7 +1,13 @@
 # P9: The website's processes load the writer's words
 
-**Low** · open · website, `core/permission_providers/permissiondapp.py:44`
-`_mainnet_algod_client` · checks: `verify.py`, `test_web.py`
+**Low** · fixed; one user for both is accepted · website,
+`core/permission_providers/permissiondapp.py:44` `_mainnet_algod_client` · checks: `verify.py`, `test_web.py`
+
+> **Status 2026-12-24: fixed in the website,** [`87a6f16`](https://github.com/asastats/frontend/commit/87a6f16). It uses its own setting for the node and
+> doesn't read the dApp's `.env` when somebody signs in. The website and the service still run as
+> the same user, which the project accepts: whoever can read files as that user can still get the
+> writer's words. The service now takes back what such a key would give
+> ([P2](P2-updater-never-repairs.md)).
 
 ## What
 To read a box, the website needs the address of a node. It asks the dApp's

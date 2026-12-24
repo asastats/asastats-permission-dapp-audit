@@ -1,7 +1,10 @@
 # P4: The creator can delete the application
 
-**Low** · open · `dapp/contract.py:49` `delete_application` · checks: `verify-chain.py`,
-attack `test_weakness_P4_*`
+**Low** · fixed · `dapp/contract.py:49` `delete_application` · checks: `verify-chain.py`,
+attack `test_refused_P4_*`
+
+> **Status 2026-12-24: fixed,** [`1425dba`](https://github.com/asastats/permission-dapp/commit/1425dba), on mainnet since round 68194429. The contract has no
+> `delete_application`, and the real application refuses the call from its creator too.
 
 ## What
 One transaction from the creator ends the application. In a simulation on Mainnet it's

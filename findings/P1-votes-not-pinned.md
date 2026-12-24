@@ -1,7 +1,16 @@
 # P1: Nothing ties the votes on chain to the DAO's decisions
 
-**Medium** · open · `dapp/DAO/`, `dapp/configuration.py:31`, `dapp/foundation.py` · checks:
-`verify-votes.py`, `verify.py`
+**Medium** · fixed; publishing each update is up to the project · `dapp/DAO/`,
+`dapp/configuration.py:31`, `dapp/foundation.py` · checks: `verify-votes.py`, `verify.py`
+
+> **Status 2026-12-24: fixed in the scripts,** [`2cdb794`](https://github.com/asastats/permission-dapp/commit/2cdb794). Each document has a fixed number, with a
+> unit test; today's code gives all 139 seats exactly as they are on chain. `add_document` adds a
+> document to the seats there are, and first shows what it would change and the file's SHA-256.
+> Governors can run the project's own `check_votes.py`, without keys or packages.
+>
+> What stays with the project: to publish each file and its hash before anything is written, which
+> its docs now ask for. And the open letter's and update 6's amounts are still not published
+> ([REPORT.md §6](../REPORT.md#6-not-verified)).
 
 ## What
 A seat's votes start as a number on a public page: an open letter and nine updates in the

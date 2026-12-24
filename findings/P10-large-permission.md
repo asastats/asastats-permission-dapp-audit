@@ -1,6 +1,8 @@
 # P10: A very large permission keeps a person from signing in
 
-**Low** · open · website, `core/models.py:69`, `:430` · check: `test_web.py`
+**Low** · fixed · website, `core/models.py:69`, `:430` · check: `test_web.py`
+
+> **Status 2026-12-24: fixed,** [`87a6f16`](https://github.com/asastats/frontend/commit/87a6f16). Both numbers are cut to what the columns hold.
 
 A box holds numbers up to 2⁶⁴ − 1. The website's columns hold up to 2⁶³ − 1. From 2⁶³ on,
 saving the profile fails with "bigint out of range", and signing in ends with error 500.

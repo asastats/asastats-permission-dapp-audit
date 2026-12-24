@@ -1,7 +1,11 @@
 # P6: The scripts believe whatever the node says
 
-**Low** · open · `dapp/deploy.py:215` `update_app`, `dapp/deploy.py:63` `deploy_app`,
-`dapp/network.py:547` `write_box` · checks: `verify.py`, attacks `test_weakness_P6_*`
+**Low** · fixed · `dapp/deploy.py:215` `update_app`, `dapp/deploy.py:63` `deploy_app`,
+`dapp/network.py:547` `write_box` · checks: `verify.py`, attacks `test_refused_P6_*`
+
+> **Status 2026-12-24: fixed,** [`2cdb794`](https://github.com/asastats/permission-dapp/commit/2cdb794). `update_app` and `deploy_app` compare the node's program
+> with the ARC-56 file's and refuse to sign another. Every transaction has a fixed fee of 1,000
+> microALGO. For the subscribers the service asks the project's own node, by the project's account.
 
 ## What
 **The program.** `update_app` sends the source to a node, signs the program that comes back,

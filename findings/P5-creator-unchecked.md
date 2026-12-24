@@ -1,7 +1,15 @@
 # P5: Nothing checks what the creator writes, and the creator is one key
 
-**Low** · open · `dapp/contract.py:87` `write_box` · checks: `verify-chain.py`, attacks
-`test_weakness_P5_*`
+**Low** · fixed; one key for the creator is accepted · `dapp/contract.py:87`
+`write_box` · checks: `verify-chain.py`, attacks `test_refused_P5_*`
+
+> **Status 2026-12-24: the check is in the contract,** [`1425dba`](https://github.com/asastats/permission-dapp/commit/1425dba), on mainnet since round 68194429.
+> Nobody can write votes that aren't the whole part of the documents' sum, or a text that isn't
+> six numbers and whole documents. The largest seat costs the writer 276 of 700 units, and 40
+> documents fit.
+>
+> **The creator is still one key;** the project decided against a multisig for now. Its new key
+> was never on a server, by the project's account.
 
 ## What
 The writer's text is checked before it goes into a box. The creator's isn't, so the contract

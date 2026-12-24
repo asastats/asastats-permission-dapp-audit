@@ -11,8 +11,8 @@ still means the old key, and the new one can't sign for it. In simulations on Ma
 key can
 
 - take out what subscribers pay, from Subtopia's application `2685642355`;
-- set a tier's price to 0, close a tier to new subscribers, or create a discount, which stops
-  the updates ([P3](P3-one-error-ends-the-cycle.md));
+- set a tier's price to 0, close a tier to new subscribers, or create a discount, which stopped
+  the updates until [P3](P3-one-error-ends-the-cycle.md) was fixed;
 - replace the older Permission dApp, `2685515413`, which has 30 ALGO;
 - spend the account's own 20 ALGO.
 

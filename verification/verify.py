@@ -32,8 +32,8 @@ ROOT = Path(os.environ.get("PERMISSION_DAPP", SITE / "permissiondapp")).resolve(
 VOTING = Path(os.environ.get("VOTING_DAPP", SITE / "votingdapp")).resolve()
 WEBSITE = Path(os.environ.get("WEBSITE", SITE)).resolve()
 # the approval program with 32 zero bytes where the writer's address goes
-PROGRAM = "a0d52e9b3b51f3baa57e10e5b937f9b9371d99292c7d08555494dba2d1e85eca"
-WRITER_AT = bytes.fromhex("260120")  # bytecblock, one constant of 32 bytes
+PROGRAM = "9e4928c718b9bbb6a9250cb45f45a81226f8e322d2de0b646c3734379fabb256"
+WRITER_AT = bytes.fromhex("26020020")  # bytecblock: an empty constant, then one of 32 bytes
 WRITER = bytes(range(32))
 COUNTS = {"PASS": 0, "FAIL": 0, "SKIP": 0, "OPEN": 0, "FIXED": 0}
 
@@ -77,10 +77,10 @@ gated = {
     for name, body in methods.items()
     if body and body[0].startswith("assert Txn.sender == Global.creator_address")
 }
-holds("six entry points", len(methods) == 6, ", ".join(methods))
+holds("five entry points", len(methods) == 5, ", ".join(methods))
 holds(
-    "three of them refuse anyone but the creator, before doing anything else",
-    gated == {"update_application", "delete_application", "delete_box"},
+    "two of them refuse anyone but the creator, before doing anything else",
+    gated == {"update_application", "delete_box"},
     ", ".join(sorted(gated)),
 )
 write = methods["write_box"]
@@ -99,13 +99,17 @@ holds(
     and checked < changed,
 )
 holds(
+    "and everybody's, the creator's too, before that (P5)",
+    "self._check_value(actual_value)" in write[:checked],
+)
+holds(
     "votes_of and create_application change nothing",
     not any("op.Box.put" in row or "op.Box.delete" in row for row in methods["votes_of"])
     and methods["create_application"] == ["pass"],
 )
 holds(
     "the writer is a constant of the program: no method can change it",
-    len(re.findall(r"^\s*bytecblock TMPL_WRITER$", code, re.M)) == 1
+    len(re.findall(r"^\s*bytecblock 0x TMPL_WRITER$", code, re.M)) == 1
     and "app_global" not in code,
 )
 holds(
@@ -152,7 +156,7 @@ if shutil.which("puyapy"):
     empty = base64.b64decode(spec["byteCode"]["approval"])
     holds(
         "the ARC-56 file has the same program, without a writer",
-        empty.replace(bytes.fromhex("260100"), WRITER_AT + WRITER, 1) == fresh,
+        empty.replace(bytes.fromhex("26020000"), WRITER_AT + WRITER, 1) == fresh,
     )
     holds(
         "the clear program is the committed one",
@@ -232,10 +236,10 @@ if (VOTING / "dapp/network.py").exists():
         [sys.executable, "-B", "-c", script, text, SEAT], cwd=VOTING, capture_output=True, text=True
     )
     holds("the Voting dApp's tally reads the same votes", read.stdout.strip() == "35", read.stderr[-90:])
-    copy = (VOTING / "dapp/tests/artifacts/PermissionDApp.approval.teal").read_text()
+    copy = json.loads((VOTING / "dapp/tests/artifacts/PermissionDApp.arc56.json").read_text())
     still_open(
         "P12 the Voting dApp is tested with an older copy of this program",
-        without_comments(copy) != without_comments(teal),
+        copy["byteCode"] != spec["byteCode"],
     )
 else:
     line("SKIP", "the Voting dApp's reading of the votes", "VOTING_DAPP not found")
@@ -247,21 +251,13 @@ number = max(max(values[1::2]) for values in loaded.values())
 still_open(
     "P1 the code gives the latest document another number than the chain (11)", number != 11, number
 )
-full = mock.Mock()
-full.application_boxes.return_value = {"boxes": [{}]}
-with (
-    mock.patch.object(foundation, "environment_variables", return_value={}),
-    mock.patch.object(foundation, "AlgodClient", return_value=full),
-):
-    try:
-        foundation.prepare_and_write_data("mainnet")
-        refusal = ""
-    except Exception as exception:  # noqa: BLE001
-        refusal = str(exception)
+with mock.patch.dict(configuration.DAO_DISCUSSIONS_DOCS, {"new": 255}):
+    adds = getattr(foundation, "_boxes_with_document", None)
+    with mock.patch.object(foundation, "_load_and_merge_accounts", return_value={SEAT: 2.5}):
+        added = adds({SEAT: HELD}, "new") if adds else {}
 still_open(
-    "P1 the script that reads the documents refuses an app with boxes",
-    "already populated" in refusal,
-    refusal,
+    "P1 no script can add a document to the seats there are",
+    added.get(SEAT, [])[6:] != HELD[6:] + [2_500_000, 255] or added[SEAT][0] != 37,
 )
 wrong = {SEAT: [0, CLUSTER, 0, 0, 0, 0]}
 still_open("P2 the updater leaves a permission that nothing backs", not updated(wrong, {})[0])
@@ -360,15 +356,9 @@ else:
 
 still_open("P12 CI doesn't compile the contract", not re.search("puyapy|compile", build))
 still_open("P12 the docs link the older application", "2685515413" in about)
-amounts = [
-    value
-    for path in sorted((ROOT / "dapp/DAO").glob("*/allocations.json"))
-    for value in json.loads(path.read_text(), parse_float=Decimal).values()
-]
-lower = sum(int(float(value) * 1_000_000) != int(value * 1_000_000) for value in amounts)
 still_open(
-    "P12 amounts lose their last digit on the way to the chain", lower > 0, f"{lower} of {len(amounts)}"
+    "P12 the next document's amounts lose their last digit on the way to the chain",
+    foundation._micro_votes(1.001, configuration.LAST_CUT_DOCUMENT + 1) != 1_001_000,
 )
-
 print(", ".join(f"{name} {count}" for name, count in COUNTS.items()))
 sys.exit(1 if COUNTS["FAIL"] else 0)

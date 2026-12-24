@@ -1,7 +1,10 @@
 # P7: The README's Testnet command creates a Mainnet application
 
-**Low** · open · `README.md:37`, `dapp/deploy.py:285` · checks: `verify.py`,
+**Low** · fixed · `README.md:37`, `dapp/deploy.py:285` · checks: `verify.py`,
 `verify-chain.py`
+
+> **Status 2026-12-24: fixed,** [`2cdb794`](https://github.com/asastats/permission-dapp/commit/2cdb794). `deploy.py` stops unless the network is named. The unused
+> application `3647481242` paid its 5 ALGO back and was deleted in round 68194484.
 
 ## What
 The README says: "You can deploy and initially fund the newly created application on Testnet

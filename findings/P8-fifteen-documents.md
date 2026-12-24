@@ -1,7 +1,10 @@
 # P8: The scripts drop a seat's sixteenth document
 
-**Low** · open · `dapp/helpers.py:50` `_docs_positions_offset_and_length_pairs` · checks:
-`verify.py`, `verify-chain.py`, attack `test_weakness_P8_*`
+**Low** · fixed · `dapp/helpers.py:50` `_docs_positions_offset_and_length_pairs` · checks:
+`verify.py`, `verify-chain.py`, attack `test_refused_P8_*`
+
+> **Status 2026-12-24: fixed,** [`2cdb794`](https://github.com/asastats/permission-dapp/commit/2cdb794). The scripts read every document. What limits a seat now
+> is the contract's check ([P5](P5-creator-unchecked.md)): 40 documents fit in one call.
 
 ## What
 `deserialize_values_data` reads at most 15 documents from a box: `range(30)`, two numbers for

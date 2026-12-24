@@ -1,8 +1,12 @@
 # P2: A wrong permission stays for good
 
-**Medium** · open · `dapp/network.py:200`
+**Medium** · fixed · `dapp/network.py:200`
 `check_and_update_changed_subscriptions_and_staking` · checks: `verify.py`, attacks
-`test_weakness_P2_*`
+`test_refused_P2_*`
+
+> **Status 2026-12-24: fixed,** [`2cdb794`](https://github.com/asastats/permission-dapp/commit/2cdb794). The service works out the whole box and repairs any
+> difference in its next cycle, also under the same key. If the amounts were right it reports it
+> as an error, because that means a bug or a stolen key.
 
 ## What
 The service that keeps the boxes up to date compares two numbers of each: the amount

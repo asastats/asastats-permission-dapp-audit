@@ -24,9 +24,9 @@ from algosdk.v2client.models import SimulateRequest, SimulateRequestTransactionG
 from public import APPS, account, boxes, decode, finish, get, holds, note, pages, seats, still_open
 
 # the approval program with 32 zero bytes where the writer's address goes
-PROGRAM = "a0d52e9b3b51f3baa57e10e5b937f9b9371d99292c7d08555494dba2d1e85eca"
+PROGRAM = "9e4928c718b9bbb6a9250cb45f45a81226f8e322d2de0b646c3734379fabb256"
 CLEAR = "0b810143"  # it only approves
-WRITER_AT = bytes.fromhex("260120")  # bytecblock, one constant of 32 bytes
+WRITER_AT = bytes.fromhex("26020020")  # bytecblock: an empty constant, then one of 32 bytes
 WRITE = Method.from_signature("write_box(byte[],string)void").get_selector()
 DELETE = Method.from_signature("delete_box(byte[])void").get_selector()
 VOTES_OF = Method.from_signature("votes_of(address)uint64").get_selector()
@@ -36,8 +36,6 @@ UNUSED_APP = 3647481242
 ASASTATS = 393537671
 BOX_COST = 2_500 + 400 * (32 + 64)
 NOOP = transaction.OnComplete.NoOpOC
-# itxn_begin; TypeEnum: pay; CloseRemainderTo: txn Sender; itxn_submit; pushint 1
-PAYS_OUT = bytes.fromhex("0bb18101b2103100b209b38101")
 TIERS = {  # Subtopia's application: name, amount, permission, as configuration.py has them
     2685642641: ("Intro", 2_500_000_000, 2_329_968_943),
     2685654686: ("Asastatser", 18_000_000_000, 23_299_689_438),
@@ -184,31 +182,21 @@ def deployed(network, app_id):
     )
     holds("nobody has staking values", not any(n[4] or n[5] for n, _ in rows.values()))
     longest = max(len(papers) for _, papers in rows.values())
-    holds("no seat has more than the 15 documents the scripts read (P8)", longest <= 15, longest)
+    holds("no seat has more than the 40 documents that fit in a call", longest <= 40, longest)
     return creator, writer, voting, held, rows, votes_changed
 
 
-def unused_app(creator, app_id):
-    """The same creator's other app, from minutes before this one."""
-    history, first = calls("mainnet", UNUSED_APP), calls("mainnet", app_id)[0][0]
-    left = account("mainnet", get_application_address(UNUSED_APP))["amount"]
-    minutes = (first["round-time"] - history[0][0]["round-time"]) / 60
-    still_open(
-        "P7 this creator has an app that was never called and has ALGO",
-        len(history) == 1 and history[0][0]["sender"] == creator and left > 0,
-        f"{UNUSED_APP}, {left / 1e6:g} ALGO, {minutes:.0f} minutes older",
-    )
-    params = ALGOD.suggested_params()
-    params.flat_fee, params.fee = True, 3_000
-    paid = evaluate(
-        transaction.ApplicationUpdateTxn(
-            creator, params, UNUSED_APP, PAYS_OUT, bytes.fromhex(CLEAR)
-        ),
-        transaction.ApplicationCallTxn(creator, params, UNUSED_APP, NOOP),
-    )
-    if "failure-message" not in paid:
-        back = paid["txn-results"][1]["txn-result"]["inner-txns"][0]["closing-amount"]
-        note(f"its creator can take {back / 1e6:g} ALGO back, with an update and a call")
+def unused_app():
+    """The application that a mistaken command made on 2026-07-23 (P7), with 5 ALGO."""
+    rows = pages("mainnet-idx", f"/v2/transactions?application-id={UNUSED_APP}&limit=100", "transactions")
+    ended = [
+        row
+        for row in rows
+        if row.get("application-transaction", {}).get("on-completion") == "delete"
+    ]
+    still_open("P7 an application nobody uses holds ALGO", not ended, UNUSED_APP)
+    for inner in ended[0].get("inner-txns", []) if ended else []:
+        note(f"it paid back {inner['payment-transaction']['close-amount'] / 1e6:g} ALGO and was deleted")
 
 
 def simulated(app_id, creator, writer, stranger, held, rows):
@@ -259,6 +247,7 @@ def simulated(app_id, creator, writer, stranger, held, rows):
         "the writer: no votes": write(writer, seat, less, papers),
         "the writer: another document": write(writer, seat, numbers, longer),
         "the writer: no documents": write(writer, seat, numbers, []),
+        "the creator: one vote more without a document (P5)": write(creator, seat, more, papers),
         "a stranger: the same text": write(stranger, seat, numbers, papers),
         "the writer: delete a box": run(
             (writer, NOOP, (DELETE, arg(decode_address(seat))), seat, {})
@@ -271,21 +260,22 @@ def simulated(app_id, creator, writer, stranger, held, rows):
         programs = {}
         if name == "update":
             programs = dict.fromkeys(("approval_program", "clear_program"), bytes.fromhex(CLEAR))
-        for sender, who in ((writer, "the writer"), (stranger, "a stranger")):
+        senders = [(writer, "the writer"), (stranger, "a stranger")]
+        if name == "delete":  # P4: nobody can
+            senders.append((creator, "the creator"))
+        for sender, who in senders:
             refused[f"{who}: {name} the application"] = run((sender, complete, (), None, programs))
     for label, group in refused.items():
         message = group.get("failure-message", "")
-        holds(f"refused: {label}", "logic eval error: assert failed" in message)
+        reason = "err opcode" if label.endswith("delete the application") else "assert failed"
+        holds(f"refused: {label}", f"logic eval error: {reason}" in message)
     allowed = {
         "the writer: another permission (that is its work)": write(writer, seat, other, papers),
-        "the creator: one vote more": write(creator, seat, more, papers),
-        "P4 the creator: delete the application": run(
-            (creator, transaction.OnComplete.DeleteApplicationOC, (), None, {})
-        ),
+        "the creator: one vote more, with its document": write(creator, seat, more, longer),
     }
     for label, group in allowed.items():
         accepted = "failure-message" not in group
-        (still_open if label.startswith("P4") else holds)(f"accepted: {label}", accepted)
+        holds(f"accepted: {label}", accepted)
 
 
 def subscriptions(rows):
@@ -309,7 +299,7 @@ def subscriptions(rows):
         f"{len(active)} active of {records}",
     )
     holds(
-        "no discount exists there now: it would stop the updates (P3)",
+        "no discount exists there now",
         all(len(name) == 32 for name in names),
     )
 
@@ -344,7 +334,7 @@ def subscriptions_admin(stranger):
         return transaction.ApplicationUpdateTxn(sender, params, app_id, *[bytes.fromhex(CLEAR)] * 2)
 
     holds("a stranger can't create a discount", not accepted(*discount(stranger)))
-    still_open("P3 their admin can: a box named b_d", accepted(*discount(admin)), f"{admin[:8]}…")
+    holds("their admin can: a box named b_d (P3)", accepted(*discount(admin)), f"{admin[:8]}…")
     key = signer("mainnet", admin)
     newer = signer("mainnet", key)
     still_open(
@@ -409,8 +399,8 @@ for network, app_id in APPS.items():
         f"{sum('sig' in kind for kind in signatures)} of its {len(signatures)} calls",
     )
     empty = sum(not any(numbers) for numbers, _ in rows.values())
-    note(f"{empty} boxes hold only zeros: subscriptions that ended (P12)")
-    unused_app(creator, app_id)
+    still_open("P12 boxes that hold only zeros lock ALGO", empty > 0, empty)
+    unused_app()
     print("mainnet, simulated")
     simulated(app_id, creator, writer, voting, held, rows)
     print("mainnet, subscriptions")

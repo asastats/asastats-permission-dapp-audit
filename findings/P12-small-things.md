@@ -1,6 +1,14 @@
 # P12: Small things
 
-**Info** · open · checks: `verify.py`, `verify-chain.py`, `mutate.py`
+**Info** · fixed; four amounts stay as they are · checks: `verify.py`, `verify-chain.py`,
+`mutate.py`
+
+> **Status 2026-12-24: fixed,** [`2cdb794`](https://github.com/asastats/permission-dapp/commit/2cdb794), [`1425dba`](https://github.com/asastats/permission-dapp/commit/1425dba) and, for the Voting dApp,
+> [`054c58a`](https://github.com/asastats/voting-dapp/commit/054c58a). CI compiles the contract, the Voting
+> dApp is tested with today's program, the docs are right, the four boxes are deleted, and the unit
+> tests catch every break that [mutate.py](../verification/mutate.py) makes now. The four amounts
+> that are 0.000001 too low stay: no votes change, and correcting them would take the creator's key.
+> Later documents are rounded.
 
 - **CI never compiles the contract.** The TEAL and the ARC-56 file could stop matching the
   source, and nobody would see it. They match today. The Voting dApp's CI has the step to

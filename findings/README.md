@@ -1,8 +1,8 @@
 # Findings
 
 Thirteen, found on 2026-12-24 in Permission dApp `3647489997`, permission-dapp
-[`bbc5204`](https://github.com/asastats/permission-dapp/commit/bbc5204). **All are open.**
-This audit offers fixes and changed nothing in the project.
+[`bbc5204`](https://github.com/asastats/permission-dapp/commit/bbc5204). **Twelve are open**; the
+project accepts P13. This audit offers fixes and changed nothing in the project.
 
 | id | severity | title | the fix is in | tried |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ This audit offers fixes and changed nothing in the project.
 | [P10](P10-large-permission.md) | Low | A very large permission keeps a person from signing in | website | no |
 | [P11](P11-votes-stay-on-website.md) | Info | A seat that loses its votes keeps them on the website | website | no |
 | [P12](P12-small-things.md) | Info | Small things | scripts, docs, CI | no |
-| [P13](P13-retired-key.md) | **Medium** | The creator's retired key still signs for another account | one transaction | no |
+| [P13](P13-retired-key.md) | Low | The creator's old key still signs for another account; accepted | one transaction | no |
 
 High means it defeats a safeguard the DAO relies on. Medium means a safeguard is weaker than
 stated. Low needs a privileged key, or is a problem somebody can repair.

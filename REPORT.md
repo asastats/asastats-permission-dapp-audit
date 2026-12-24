@@ -17,27 +17,28 @@ audit, and it's the one that matters most.
 
 **What needs work is around the contract:**
 
-1. A key that was retired still opens something: the account that holds what subscribers paid
-   ([P13](findings/P13-retired-key.md)).
-2. Nothing checks the way from the DAO's decisions to the votes on chain. This audit did, as
+1. Nothing checks the way from the DAO's decisions to the votes on chain. This audit did, as
    far as the public pages allow, and found no wrong vote ([P1](findings/P1-votes-not-pinned.md)).
-3. The service that keeps permissions up to date doesn't repair a wrong one
+2. The service that keeps permissions up to date doesn't repair a wrong one
    ([P2](findings/P2-updater-never-repairs.md)), and one error stops it for everybody, some
    errors until it's restarted ([P3](findings/P3-one-error-ends-the-cycle.md)).
 
 **The creator is still trusted.** It decides who has how many votes, and it can replace or
 delete the program. All of that shows on chain, but only afterwards.
 
+**One key has a second life.** The creator's old key still signs for the account that manages
+the subscriptions. The project knows and accepts that ([P13](findings/P13-retired-key.md)).
+
 ### What to do, in this order
 
 | | do | for |
 |---|---|---|
-| 1 | Rekey `Z7KW6BNV…` with the old words, and keep those words until it's done | P13 |
-| 2 | Repair the service: compare whole boxes, survive an error, tell somebody | P2, P3, P8 |
-| 3 | Before the next update of seats: a fixed number for each document, the file and its hash published first, a check for governors, and a tested way to add a document | P1 |
-| 4 | With the next update of the program: no delete, a check of the creator's texts too, and a comparison with the repository's bytes before signing | P4, P5, P6 |
-| 5 | A multisig as the creator | P5 |
-| 6 | The website: its own setting for the node, and a limit for large permissions | P9, P10 |
+| 1 | Repair the service: compare whole boxes, survive an error, tell somebody | P2, P3, P8 |
+| 2 | Before the next update of seats: a fixed number for each document, the file and its hash published first, a check for governors, and a tested way to add a document | P1 |
+| 3 | With the next update of the program: no delete, a check of the creator's texts too, and a comparison with the repository's bytes before signing | P4, P5, P6 |
+| 4 | A multisig as the creator | P5 |
+| 5 | The website: its own setting for the node, and a limit for large permissions | P9, P10 |
+| 6 | Keep the creator's old words like those of any key in use, or rekey `Z7KW6BNV…` | P13 |
 | 7 | A review by a person who knows Algorand | [§6](#6-not-verified) |
 
 ## 2. What it is
@@ -82,7 +83,7 @@ Derived from the syntax tree by [verify.py](verification/verify.py).
 |---|---|---|---|
 | the writer's, on a server | nothing | give or take any, and stop the updates. What it wrote stays after the key is replaced ([P2](findings/P2-updater-never-repairs.md)) | can lock the application's 8 spare ALGO in new boxes, not take them |
 | the creator's | anything | anything | the application's ALGO, through an update |
-| the creator's retired one | nothing | can make subscriptions free, or close them to new subscribers | what subscribers paid, and the older application's ALGO ([P13](findings/P13-retired-key.md)) |
+| the creator's old one | nothing | can make subscriptions free, or close them to new subscribers | what subscribers pay, until the project moves it on, and the older application's ALGO ([P13](findings/P13-retired-key.md)) |
 | Subtopia's | nothing | decides who has a subscription | what subscribers pay, until the project takes it out: it can replace the program that holds it |
 
 Whoever runs the service's node also decides who has a subscription, and how high a fee the
@@ -104,7 +105,7 @@ writer pays ([P6](findings/P6-node-is-believed.md)).
 | [P10](findings/P10-large-permission.md) | Low | A very large permission keeps a person from signing in | open |
 | [P11](findings/P11-votes-stay-on-website.md) | Info | A seat that loses its votes keeps them on the website | open |
 | [P12](findings/P12-small-things.md) | Info | Small things | open |
-| [P13](findings/P13-retired-key.md) | **Medium** | The creator's retired key still signs for another account | open |
+| [P13](findings/P13-retired-key.md) | Low | The creator's old key still signs for another account | accepted |
 
 High means it defeats a safeguard the DAO relies on. Medium means a safeguard is weaker than
 stated. Low needs a privileged key, or is a problem somebody can repair.
@@ -146,7 +147,8 @@ delete, which are real.
 - **The amounts of the open letter and update 6**, 39,580,979 votes: the pages don't give them
   for each seat.
 - **Which machine holds which key.** The chain shows that the keys differ. That only the
-  writer's is on a server is the project's word; none was inspected.
+  writer's is on a server, and that nobody else had access to it, is the project's word; none
+  was inspected.
 - **Subtopia.** Its programs were only asked what [P3](findings/P3-one-error-ends-the-cycle.md)
   and [P13](findings/P13-retired-key.md) depend on. It can replace them at any time.
 - **Staking.** The code for it is switched off and wasn't tried.

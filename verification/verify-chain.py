@@ -359,6 +359,20 @@ def subscriptions_admin(stranger):
     sent = get("mainnet-idx", f"/v2/transactions?address={admin}&address-role=sender&limit=1")
     day = time.strftime("%F", time.gmtime(sent["transactions"][0]["round-time"]))
     note(f"accounts rekeyed to it: {len(named)}; the admin last sent a transaction on {day}")
+    signed = [
+        row
+        for address in (key, admin)
+        for row in pages("mainnet-idx", f"/v2/transactions?address={address}&address-role=sender&limit=1000", "transactions")
+        if (row.get("auth-addr") or row["sender"]) == key
+    ]
+    used = collections.Counter(
+        row["application-transaction"]["application-id"] or row["created-application-index"]
+        for row in signed
+        if row["tx-type"] == "appl"
+    )
+    paid = {t["receiver"][:8] for r in signed for k, t in r.items() if k in ("payment-transaction", "asset-transfer-transaction")}
+    note(f"it has signed {len(signed)} transactions: {sum(used.values())} calls, by app {dict(used.most_common())}")
+    note(f"and {len(signed) - sum(used.values())} transfers, to {', '.join(sorted(paid))}")
     note(f"it can spend the admin's own {account('mainnet', admin)['amount'] / 1e6:.1f} ALGO")
     withdrawn = evaluate(call(admin, LOCKER, WITHDRAW, bytes(1), foreign_assets=[ASASTATS]))
     if "failure-message" not in withdrawn:

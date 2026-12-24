@@ -99,9 +99,10 @@ mainnet, subscriptions
   OPEN  P13 a key that was taken off its own account signs for that admin  [V425B2DA…, whose account signs with FAG6RGCQ…]
   PASS  and the key that replaced it there can't
         accounts rekeyed to it: 1; the admin last sent a transaction on 2026-12-24
+        it has signed 271 transactions: 265 calls, by app {3647489997: 255, 3807180709: 6, 2685515413: 2, 3647481242: 1, 2685642355: 1}
+        and 6 transfers, to 6TKVYJRL, L7PC3XMW, PCXATSSL, V425B2DA, XHDRSZRP
         it can spend the admin's own 20.6 ALGO
         it can take out what subscribers pay: 0 ASASTATS now
-        it can send away the 4,084,500 ASASTATS that the account has itself
         it can set a tier's price to 0, or close the tier to new subscribers
         it can replace the older app 2685515413, which has 30 ALGO
         LENOXYRS…, Subtopia, can replace the programs of the tiers and of the payments

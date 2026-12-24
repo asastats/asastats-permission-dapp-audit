@@ -13,16 +13,16 @@ vote.** That key, the writer's, is the one on a server. The contract is small an
 that sends anything. The program on mainnet and testnet is byte for byte what the source
 compiles to, and the boxes hold exactly what was written into them since it was created.
 
-**The weak spots are around the contract.** None is High, three are Medium:
+**The weak spots are around the contract.** None is High, two are Medium:
 
 | | | |
 |---|---|---|
-| [P13](findings/P13-retired-key.md) | **Medium** | The creator's key was retired, but it still signs for another account, which has the 4,084,500 ASASTATS that subscribers have paid |
 | [P1](findings/P1-votes-not-pinned.md) | **Medium** | Nothing ties the votes on chain to the DAO's decisions, and the chain and the code already number the documents differently |
 | [P2](findings/P2-updater-never-repairs.md) | **Medium** | The service never takes back a wrong permission, not even after the writer's key is replaced |
 
-Eight more are Low and two are informational. **All thirteen are open.** Fixes are offered,
-and seven were tried on a copy, wholly or in part: [findings/](findings/).
+Nine more are Low and two are informational. **Twelve are open**; the project accepts one,
+[P13](findings/P13-retired-key.md). Fixes are offered, and seven were tried on a copy, wholly or
+in part: [findings/](findings/).
 
 **What stays true:** the creator decides who has how many votes, and can replace the program.
 That's one key ([P5](findings/P5-creator-unchecked.md)). Everybody can see its writes on

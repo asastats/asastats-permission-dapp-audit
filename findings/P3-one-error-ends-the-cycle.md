@@ -13,7 +13,7 @@ the same error.
 first. Many of the Algorand SDK's errors can't be rebuilt there: their classes take no
 arguments, and the copy is made with one. Then the first process waits forever. Its log says
 nothing; the only trace is a `TypeError` on the error output. Only a restart helps, even if
-the cause is gone by then.
+the cause is gone by then. The project's unit restarts the service every 20 hours.
 
 Either way the process stays alive, so whoever checks only that sees nothing wrong.
 

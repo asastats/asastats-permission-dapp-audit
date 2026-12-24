@@ -17,7 +17,7 @@ compiles to, and the boxes hold exactly what was written into them since it was 
 
 | | | |
 |---|---|---|
-| [P13](findings/P13-retired-key.md) | **Medium** | The creator's key was retired, but it still signs for another account, which can take out the 4,084,500 ASASTATS that subscribers have paid |
+| [P13](findings/P13-retired-key.md) | **Medium** | The creator's key was retired, but it still signs for another account, which has the 4,084,500 ASASTATS that subscribers have paid |
 | [P1](findings/P1-votes-not-pinned.md) | **Medium** | Nothing ties the votes on chain to the DAO's decisions, and the chain and the code already number the documents differently |
 | [P2](findings/P2-updater-never-repairs.md) | **Medium** | The service never takes back a wrong permission, not even after the writer's key is replaced |
 

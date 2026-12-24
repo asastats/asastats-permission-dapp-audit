@@ -83,7 +83,7 @@ Derived from the syntax tree by [verify.py](verification/verify.py).
 | the writer's, on a server | nothing | give or take any, and stop the updates. What it wrote stays after the key is replaced ([P2](findings/P2-updater-never-repairs.md)) | can lock the application's 8 spare ALGO in new boxes, not take them |
 | the creator's | anything | anything | the application's ALGO, through an update |
 | the creator's retired one | nothing | can make subscriptions free, or close them to new subscribers | what subscribers paid, and the older application's ALGO ([P13](findings/P13-retired-key.md)) |
-| Subtopia's | nothing | decides who has a subscription | what subscribers paid: it can replace the program that holds it |
+| Subtopia's | nothing | decides who has a subscription | what subscribers pay, until the project takes it out: it can replace the program that holds it |
 
 Whoever runs the service's node also decides who has a subscription, and how high a fee the
 writer pays ([P6](findings/P6-node-is-believed.md)).

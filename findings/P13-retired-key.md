@@ -10,22 +10,23 @@ Another account of the project, `Z7KW6BNV…`, was rekeyed to `V425B2DA…` on 2
 still means the key that was retired, and the new one can't sign for it. In simulations on
 Mainnet, the retired key can
 
-- take out what subscribers have paid: 4,084,500 ASASTATS, in Subtopia's application
-  `2685642355`;
+- send away what subscribers have paid: 4,084,500 ASASTATS. The project took them out of
+  Subtopia on the day of this audit, and they are in this account now;
+- take out what subscribers pay next, from Subtopia's application `2685642355`;
 - set a tier's price to 0, close a tier to new subscribers, or create a discount, which stops
   the updates ([P3](P3-one-error-ends-the-cycle.md));
 - replace the older Permission dApp, `2685515413`, which has 30 ALGO;
 - spend the account's own 20 ALGO.
 
-No other account is left on that key. Nothing suggests that somebody has used it: the account
-last sent a transaction on 2026-06-24.
+No other account is left on that key. Nothing suggests that anybody else has used it: since
+2026-06-24 the account has sent one transaction, the project's own withdrawal.
 
 ## Why it matters
 The key looks retired, so there are two ways to lose.
 
 - **Somebody has a copy** from the time it was on the server. Then they have all of the above.
-- **The project throws its words away.** Then it can't take the payments out any more, nor
-  manage the tiers. Only Subtopia could help, because it can replace those programs.
+- **The project throws its words away.** Then what the account has is lost for good. Subtopia
+  could only help with the tiers and new payments, because it can replace those programs.
 
 Votes are not affected.
 

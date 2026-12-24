@@ -362,8 +362,12 @@ def subscriptions_admin(stranger):
     note(f"it can spend the admin's own {account('mainnet', admin)['amount'] / 1e6:.1f} ALGO")
     withdrawn = evaluate(call(admin, LOCKER, WITHDRAW, bytes(1), foreign_assets=[ASASTATS]))
     if "failure-message" not in withdrawn:
-        moved = withdrawn["txn-results"][0]["txn-result"]["inner-txns"][0]["txn"]["txn"]["aamt"]
-        note(f"it can take out what subscribers paid: {moved / 1e6:,.0f} ASASTATS")
+        moved = withdrawn["txn-results"][0]["txn-result"]["inner-txns"][0]["txn"]["txn"].get("aamt", 0)
+        note(f"it can take out what subscribers pay: {moved / 1e6:,.0f} ASASTATS now")
+    rows = get("mainnet-idx", f"/v2/accounts/{admin}/assets?asset-id={ASASTATS}")["assets"]
+    held = sum(row["amount"] for row in rows)
+    if held and accepted(transaction.AssetTransferTxn(admin, params, admin, held, ASASTATS)):
+        note(f"it can send away the {held / 1e6:,.0f} ASASTATS that the account has itself")
     if accepted(call(admin, tier, PRICE, 0)) and accepted(call(admin, tier, LIFECYCLE, 1)):
         note("it can set a tier's price to 0, or close the tier to new subscribers")
     if accepted(replaced(admin, OLDER_APP)):
